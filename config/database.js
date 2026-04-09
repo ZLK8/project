@@ -1,3 +1,9 @@
+const parse = require("pg-connection-string").parse;
+
+const { host, port, database, user, password } = parse(
+  process.env.DATABASE_URL || "postgres://strapi:strapi@127.0.0.1:5432/strapi"
+);
+
 module.exports = ({ env }) => ({
   defaultConnection: "default",
   connections: {
@@ -5,12 +11,12 @@ module.exports = ({ env }) => ({
       connector: "bookshelf",
       settings: {
         client: "postgres",
-        host: env("DATABASE_HOST", "127.0.0.1"),
-        port: env.int("DATABASE_PORT", 5432),
-        database: env("DATABASE_NAME", "strapi"),
-        username: env("DATABASE_USERNAME", "strapi"),
-        password: env("DATABASE_PASSWORD", "strapi"),
-        ssl: env.bool("DATABASE_SSL", false)
+        host,
+        port,
+        database,
+        username: user,
+        password,
+        ssl: { rejectUnauthorized: false }
       },
       options: {}
     }
